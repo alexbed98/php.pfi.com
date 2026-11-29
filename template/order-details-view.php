@@ -24,23 +24,53 @@ $hour = substr($sections[1] ?? '', 0, 8);
 <main class="orders-container">
 
     <div class="orders-header">
-        <h1>Vos commandes</h1>
+        <h1 class="text-center">Vos commandes</h1>
 
         <!--Ligne qui contient des colonnes-Row-->
-        <div class="row">
+        <div class="row justify-content-center">
 
             <!--Colonne-Column-->
-            <div class="col-lg-4 d-flex align-items-stretch">
+            <div class="col-lg-6 d-flex align-items-stretch">
 
                 <!--Carte-Card-->
-                <div class="card mt-4 ">
+                <div class="card mt-4 w-100">
 
                     <div class="card-body d-flex flex-column">
 
-                        <h5 class="card-title">Commande #<?= $order['id'] ?></h5>
-                        <p class="card-text ">état: <?= $order['status'] ?></p>
-                        <p class="card-text ">date: <?= $date ?></p>
-                        <p class="card-text ">heure: <?= $hour ?></p>
+                        <div class="d-flex justify-content-between align-items-center gap-4 mb-3">
+                            <h5 class="card-title mb-0">Commande #<?= $order['id'] ?></h5>
+                            <p class="card-text mb-0">état: <?= $order['status'] ?></p>
+                            <p class="card-text mb-0">date: <?= $date ?></p>
+                            <p class="card-text mb-0">heure: <?= $hour ?></p>
+                        </div>
+
+                        <hr>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <?php
+                            $total = 0;
+                            $items = $order['items'] ?? [];
+                            foreach ($items as $item):
+                                $subTotal = $item['total_price'];
+                                $total += $subTotal;
+                                ?>
+                                <div>
+                                    <p><?= $item['name'] ?? $item['total_price'] ?></p>
+                                    <p>prix unitaire: <?= number_format($item['unit_price'], 2) ?> $</p>
+                                    <p>quantité: <?= $item['quantity'] ?></p>
+                                    <p>sous-total: <?= number_format($item['total_price'], 2) ?> $</p>
+                                </div>
+
+                                <hr>
+
+                            <?php endforeach; ?>
+
+                            <div>
+                                Total: <p><?= number_format($total, 2) ?>$</p>
+                            </div>
+
+                        </div>
 
                         <?php if ($order['status'] !== 'completed'): ?>
                             <a href="order-details.php?id=<?= $order['id'] ?>" class="btn btn-primary mt-auto">

@@ -108,7 +108,7 @@ class API {
         // car certains paramètres sont optionnels et ont une valeur par défaut
         
         $response = API::loginAndRequest(
-            method: HTTP_METHOD_GET,
+            method: HTTP_METHOD_PATCH,
             route: API_DOMAIN . ROUTE_ORDER . '/' . $orderId
         );
        
