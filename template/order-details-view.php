@@ -14,6 +14,22 @@ if (!$orderId) {
 // items provenant de l'API
 $order = API::getOrderDetails($orderId);
 
+if (!$order) {
+    header('Location: orders.php');
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['status'])) {
+    $newStatus = $_POST['status'];
+
+    $updated = API::updateOrder($orderId, $newStatus);
+
+    if ($updated) {
+         header('Location: order-details.php?id=' . urlencode((string) $orderId));
+        exit;
+    }
+}
+
 # separation de la date et de l'heure pcq cest au format timw sql -> 2026-11-29T16:34:02.000Z
 $sections = explode('T', $order['time']);
 $date = $sections[0];
@@ -73,9 +89,13 @@ $hour = substr($sections[1] ?? '', 0, 8);
                         </div>
 
                         <?php if ($order['status'] !== 'completed'): ?>
-                            <a href="order-details.php?id=<?= $order['id'] ?>" class="btn btn-primary mt-auto">
-                                <?= $order['status'] === 'pending' ? 'Mettre la commande en attente' : 'Activer la commande' ?>
-                            </a>
+                            <?php $nextStatus = $order['status'] === 'pending' ? 'on hold' : 'pending'; ?>
+                            <form method="POST" action="order-details.php?id=<?= $order['id'] ?>" class="mt-auto">
+                                <input type="hidden" name="status" value="<?= $nextStatus ?>">
+                                <button type="submit" name="action" value="toggle_status" class="btn btn-primary w-100">
+                                    <?= $order['status'] === 'pending' ? 'Mettre la commande en attente' : 'Activer la commande' ?>
+                                </button>
+                            </form>
                         <?php endif; ?>
 
                     </div>

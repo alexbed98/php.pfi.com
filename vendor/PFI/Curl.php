@@ -74,26 +74,33 @@ class Curl {
             // GET
             case HTTP_METHOD_GET:
 
-                curl_setopt($ch, CURLOPT_HTTPGET, true); // HTTP default Method     
+                curl_setopt($ch, CURLOPT_HTTPGET, true); // HTTP default Method
+                 
                 break;
 
             // POST
             case HTTP_METHOD_POST:
             
+                curl_setopt($ch, CURLOPT_POST, true);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+
                 break;
 
-            // PUT
+            // PUT or PATCH
             case HTTP_METHOD_PUT:
-            
-                break;
-            
-            // PATCH
             case HTTP_METHOD_PATCH:
             
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method); // PUT or PATCH
+
+                if (!empty($data)) {
+                    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+                }
                 break;
 
             // DELETE
             case HTTP_METHOD_DELETE:
+
+                curl_setopt($ch, CURLOPT_CUSTOMREQUEST, HTTP_METHOD_DELETE); 
 
                 break;
             

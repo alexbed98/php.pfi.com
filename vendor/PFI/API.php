@@ -49,7 +49,6 @@ class API {
         }
 
     }
-
     
     // Cette fonction va retourner une liste de commande ou une liste vide
     public static function getOrders() : array {
@@ -64,7 +63,7 @@ class API {
        
         [$status, $headers, $data] = array_values($response);
 
-        if ($status === HTTP_STATUS_OK && $headers[HTTP_HEADER_CONTENT_TYPE] = CONTENT_TYPE_APPLICATION_JSON) {
+        if ($status === HTTP_STATUS_OK && $headers[HTTP_HEADER_CONTENT_TYPE] === CONTENT_TYPE_APPLICATION_JSON) {
 
             return $data;
 
@@ -102,27 +101,20 @@ class API {
     }
 
     // Cette fonction va retourner une commmande et ses details
-    public static function updateOrder($orderId, $status) : array {
-
-        // Utilisation de paramètre nommés 
-        // car certains paramètres sont optionnels et ont une valeur par défaut
+    public static function updateOrder($orderId, $status) : bool {
         
         $response = API::loginAndRequest(
             method: HTTP_METHOD_PATCH,
-            route: API_DOMAIN . ROUTE_ORDER . '/' . $orderId
+            route: API_DOMAIN . ROUTE_ORDER . '/' . $orderId,
+            headers: [HTTP_HEADER_CONTENT_TYPE . ': ' . CONTENT_TYPE_APPLICATION_JSON],
+            data: ['status' => $status]
         );
-       
-        [$status, $headers, $data] = array_values($response);
 
-        if ($status === HTTP_STATUS_OK && $headers[HTTP_HEADER_CONTENT_TYPE] === CONTENT_TYPE_APPLICATION_JSON) {
-
-            return $data;
-
+        if (!$response) {
+            return false;
         }
 
-        // Dans les cas d'erreurs on va retourner un tableau vide
-        // pour que la fonction qui appelle la fonction ne soit pas affectée
-        return [];
+        return $response['status'] === 204 || $response['status'] === HTTP_STATUS_OK;
         
     }
 
