@@ -10,7 +10,7 @@ class Curl {
         string $method, 
         string $route, 
         array $headers = [], 
-        array $data = [],
+        array|string $data = [],
         int $connectTimeout = 3,
         int $timeout = 5
     ){
@@ -82,7 +82,7 @@ class Curl {
             case HTTP_METHOD_POST:
             
                 curl_setopt($ch, CURLOPT_POST, true);
-                curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
 
                 break;
 

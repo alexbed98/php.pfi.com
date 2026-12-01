@@ -4,6 +4,9 @@ require_once 'core/error-exception.php';
 require_once 'src/initialization.php';
 require_once 'src/Page.php';
 
+if (!IS_AUTH)
+    header('Location: ' . Page::Connexion->url());
+
 const ACTIVE_PAGE = Page::Orders;
 
 ?>

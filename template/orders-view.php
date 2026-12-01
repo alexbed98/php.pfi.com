@@ -7,8 +7,13 @@ require_once VENDOR . '/PFI/API.php';
 // items provenant de l'API
 $apiOrders = API::getOrders();
 $orders = [];
+$currentUserID = $_SESSION['id'] ?? 0;
 
 foreach ($apiOrders as $apiOrder) {
+
+    if (($apiOrder['user_id'] ?? $apiOrder['userId'] ?? 0) != $currentUserID) {
+        continue;
+    }
 
     # separation de la date et de l'heure pcq cest au format timw sql -> 2026-11-29T16:34:02.000Z
     $sections = explode('T', $apiOrder['time']);
@@ -51,7 +56,7 @@ foreach ($apiOrders as $apiOrder) {
                             <p class="card-text ">date: <?= $order['date'] ?></p>
                             <p class="card-text ">heure: <?= $order['hour'] ?></p>
 
-                            <a href="order-details.php?id=<?= $order['id']?>" class="btn btn-primary mt-auto">
+                            <a href="order-details.php?id=<?= $order['id'] ?>" class="btn btn-primary mt-auto">
                                 Voir les détails de la commande
                             </a>
 

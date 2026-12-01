@@ -12,7 +12,7 @@ class API {
         string $method, 
         string $route, 
         array $headers = [], 
-        array $data = [],
+        array|string $data = [],
         int $connectTimeout = 3,
         int $timeout = 5
     ){
@@ -116,6 +116,28 @@ class API {
 
         return $response['status'] === 204 || $response['status'] === HTTP_STATUS_OK;
         
+    }
+
+    public static function createOrder($orderData){
+
+        $response = API::loginAndRequest(
+            method: HTTP_METHOD_POST,
+            route: API_DOMAIN . ROUTE_ORDER,
+            headers: [HTTP_HEADER_CONTENT_TYPE . ': ' . CONTENT_TYPE_APPLICATION_JSON],
+            data: $orderData
+        );
+
+        if (!$response) {
+            return false;
+        }
+
+        [$status, $headers, $body] = array_values($response);
+
+        if ($status === 201 || $status === HTTP_STATUS_OK) {
+            return $body;
+        }
+
+        return false;
     }
 
 }
