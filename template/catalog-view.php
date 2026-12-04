@@ -1,3 +1,31 @@
+<?php
+
+require_once CORE . '/Database.php';
+require_once VENDOR . '/PFI/API.php';
+
+// items provenant de l'API
+$apiItems = API::getItems();
+$items = [];
+$currentUserID = $_SESSION['id'] ?? 0;
+
+foreach ($apiItems as $apiItem) {
+
+    $items[] = [
+
+        'id' => $apiItem['id'],
+        'name' => $apiItem['name'],
+        'category' => $apiItem['category'],
+        'picture' => $apiItem['picture'],
+        'grade' => $apiItem['grade'],
+        'price' => $apiItem['price'],
+        'source' => 'api'
+
+    ];
+
+}
+
+?>
+
 <main class="catalog-container">
 
     <div class="catalog-header">
@@ -7,59 +35,35 @@
 
     <div class="catalog-grid">
 
-        <article class="product-card">
-            <div class="product-material">Acier</div>
-            <div class="img-container">
-                <img src="/public/img/item-1.jpg" alt="un beau gros morceau de metal" class="product-img" />
-            </div>
-            <div class="product-info">
-                <h3>Tube rectangulaire 2 po x 1 po x 1/8 po</h3>
-                <p class="product-desc">Le tube rectangulaire en acier au carbone 44W est un tube en acier de
-                    construction à haute résistance conçu pour une foule d'applications de construction, de charpente et
-                    de support. </p>
-                <div class="product-meta">
-                    <span class="product-grade">44W</span>
-                    <span class="product-price">16,40 $ / 12 po</span>
-                </div>
-                <a href="#" class="btn-primary">Ajouter au panier</a>
-            </div>
-        </article>
+        <?php foreach ($items as $item): ?>
 
-        <article class="product-card">
-            <div class="product-material">Aluminium</div>
-            <div class="img-container">
-                <img src="/public/img/item-2.webp" alt="un beau gros morceau de metal"
-                    class="product-img" />
-            </div>
-            <div class="product-info">
-                <h3>Barre ronde en aluminium 5/8 po</h3>
-                <p class="product-desc">La barre ronde en aluminium 6061-T6 offre une belle résistance, une bonne tenue
-                    à la corrosion et s'usine facilement, alors elle convient à une foule d'usages. </p>
-                <div class="product-meta">
-                    <span class="product-grade">6061</span>
-                    <span class="product-price">7,57 $ / 12 po</span>
-                </div>
-                <a href="#" class="btn-primary">Ajouter au panier</a>
-            </div>
-        </article>
+            <?php
+            // Déterminer sur quel domaine est l'image pour avoir le bon URL
+            $imgSource = IMG;
 
-        <article class="product-card">
-            <div class="product-material">Cuivre</div>
-            <div class="img-container">
-                <img src="/public/img/item-3.webp" alt="un beau gros morceau de metal"
-                    class="product-img" />
-            </div>
-            <div class="product-info">
-                <h3>Feuille de cuivre 1/8 po</h3>
-                <p class="product-desc">La feuille de cuivre C110 est une feuille de belle qualité, faite de cuivre C110
-                    à haute pureté, reconnu pour son excellente conductivité électrique et thermique. </p>
-                <div class="product-meta">
-                    <span class="product-grade">C110</span>
-                    <span class="product-price">183,37 $ / 12 po x 12 po</span>
+            if (!empty($item['source']) && $item['source'] == 'api') {
+                $imgSource = API_CDN;
+            }
+            ?>
+
+            <article class="product-card">
+                <div class="product-material"><?= $item['category'] ?></div>
+                <div class="img-container">
+                    <img src="<?= $imgSource . '/' . $item['picture'] ?>" 
+                        alt="un beau gros morceau de metal"
+                        class="product-img" />
                 </div>
-                <a href="#" class="btn-primary">Ajouter au panier</a>
-            </div>
-        </article>
+                <div class="product-info">
+                    <h3><?= $item['name'] ?></h3>
+                    <div class="product-meta">
+                        <span class="product-grade">Grade: <?= $item['grade'] ?></span>
+                        <span class="product-price"><?= $item['price'] ?>$ / 12 po</span>
+                    </div>
+                    <a href="#" class="btn-primary">Ajouter au panier</a>
+                </div>
+            </article>
+
+        <?php endforeach; ?>
 
     </div>
 </main>

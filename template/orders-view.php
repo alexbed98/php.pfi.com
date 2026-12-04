@@ -1,6 +1,5 @@
 <?php
 
-// require_once SRC . '/OrderDAL.php';
 require_once CORE . '/Database.php';
 require_once VENDOR . '/PFI/API.php';
 
