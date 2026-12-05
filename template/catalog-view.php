@@ -7,6 +7,16 @@ require_once VENDOR . '/PFI/API.php';
 $apiItems = API::getItems();
 $items = [];
 $currentUserID = $_SESSION['id'] ?? 0;
+$_SESSION['cart'] ??= [];
+
+if (isset($_GET['add'])) {
+    $id = (int) $_GET['add'];
+
+    $_SESSION['cart'][] = [
+        'item_id' => $id,
+        'quantity' => 1
+    ];
+}
 
 foreach ($apiItems as $apiItem) {
 
@@ -59,7 +69,7 @@ foreach ($apiItems as $apiItem) {
                         <span class="product-grade">Grade: <?= $item['grade'] ?></span>
                         <span class="product-price"><?= $item['price'] ?>$ / 12 po</span>
                     </div>
-                    <a href="#" class="btn-primary">Ajouter au panier</a>
+                    <a href="?add=<?= $item['id'] ?>" class="btn-primary">Ajouter au panier</a>
                 </div>
             </article>
 

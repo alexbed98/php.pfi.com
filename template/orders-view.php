@@ -34,7 +34,7 @@ foreach ($apiOrders as $apiOrder) {
 
 <main class="orders-container">
 
-    <div class="orders-header">
+    <div class="orders-header text-align">
         <h1>Vos commandes</h1>
 
         <!--Ligne qui contient des colonnes-Row-->

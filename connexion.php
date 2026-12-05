@@ -105,7 +105,7 @@ if (!empty($_SESSION['new-account'])) {
 <body>
 
     <!--Contenant principal pour largeur du contenu-Main container-->
-    <div class="container">
+    <div class="container text-center">
 
         <!--Bloc entête-Header block-->
         <?php include_once TEMPLATE . '/header.php'; ?>
